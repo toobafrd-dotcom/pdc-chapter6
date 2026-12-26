@@ -1,0 +1,15 @@
+import Pyro4
+import chainTopology
+
+current_server = "2"
+next_server = "3"
+servername = "example.chainTopology." + current_server
+
+daemon = Pyro4.Daemon()
+obj = chainTopology.Chain(current_server, next_server)
+uri = daemon.register(obj)
+ns = Pyro4.locateNS()
+ns.register(servername, uri)
+
+print("server_%s started" % current_server)
+daemon.requestLoop()
